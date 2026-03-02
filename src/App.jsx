@@ -111,14 +111,26 @@ function App() {
   return (
     <div className="app-container">
       <header>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button className="menu-btn" onClick={() => setIsMenuOpen(true)}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+          <button className="menu-btn mobile-only" onClick={() => setIsMenuOpen(true)}>
             <Menu size={24} />
           </button>
           <div className="logo">
             <Activity size={28} />
             <span>75KG GAIN</span>
           </div>
+
+          <nav className="desktop-nav">
+            <button className={activeTab === 'diet' ? 'active' : ''} onClick={() => setActiveTab('diet')}>
+              Dashboard
+            </button>
+            <button className={activeTab === 'analysis' ? 'active' : ''} onClick={() => setActiveTab('analysis')}>
+              Food Analysis
+            </button>
+            <button className={activeTab === 'master' ? 'active' : ''} onClick={() => setActiveTab('master')}>
+              Master Guide
+            </button>
+          </nav>
         </div>
         <div className="stat-item">
           <TrendingUp size={18} color="var(--primary-color)" />
